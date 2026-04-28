@@ -1,0 +1,7 @@
+interface:
+  display_name: "Academic Paper Strategist"
+  short_description: "Plan rigorous academic paper outlines"
+  default_prompt: "Use $academic-paper-strategist to plan a rigorous academic paper from my research idea."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Academic Paper Composer"
+  short_description: "Write papers from detailed outlines"
+  default_prompt: "Use $academic-paper-composer to write a complete academic paper from my detailed outline."
+
+policy:
+  allow_implicit_invocation: true

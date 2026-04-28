@@ -1,0 +1,7 @@
+interface:
+  display_name: "Academic Paper Polisher"
+  short_description: "Polish CS and deep learning papers"
+  default_prompt: "Use $academic-paper-polisher to diagnose, revise, and polish my CS or deep learning manuscript."
+
+policy:
+  allow_implicit_invocation: true

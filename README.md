@@ -1,6 +1,8 @@
 # agent_skill
 
-Personal Codex skill collection.
+Personal Codex skill collection, research workflows, and archived upstream tools.
+
+See [RESEARCH_SKILLS.md](RESEARCH_SKILLS.md) for the research-skill invocation catalog, dependency matrix, and upstream project notes.
 
 This repository contains the Codex skills currently installed under:
 
@@ -15,6 +17,12 @@ skills/
   <skill-name>/
     SKILL.md
     ...
+external-tools/
+  <standalone-research-project>/
+upstream-sources/
+  <complete-upstream-repository-or-skill>/
+local-research-skills/
+  科研Skills/
 ```
 
 ## Install Into Codex

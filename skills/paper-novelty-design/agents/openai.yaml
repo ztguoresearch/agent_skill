@@ -1,0 +1,4 @@
+interface:
+  display_name: "论文创新点设计"
+  short_description: "将论文想法打磨成可证伪贡献声明"
+  default_prompt: "Use $paper-novelty-design to turn my draft idea into a falsifiable paper contribution."

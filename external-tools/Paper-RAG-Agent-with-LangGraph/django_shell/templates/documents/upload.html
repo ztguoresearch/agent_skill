@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Papers</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 960px;
+            margin: 24px auto;
+            padding: 0 16px;
+            background: #f7f8fa;
+        }
+
+        .nav {
+            margin-bottom: 20px;
+        }
+
+        .nav a {
+            margin-right: 16px;
+            text-decoration: none;
+            color: #2563eb;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+            margin-bottom: 20px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .message {
+            color: #047857;
+            font-weight: bold;
+        }
+
+        .error {
+            color: #b91c1c;
+            font-weight: bold;
+        }
+
+        .file-item {
+            padding: 8px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .desc {
+            color: #666;
+            line-height: 1.6;
+        }
+        .reload-box {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 16px;
+        }
+
+        .reload-box h4 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: #047857;
+        }
+
+        .reload-box p {
+            margin: 6px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Upload Papers</h1>
+    <p class="desc">
+        上传 PDF 后，Django 会将文件保存到本地 data 目录，并调用 FastAPI 的 /reload_kb 接口重建知识库。
+    </p>
+
+    <div class="nav">
+        <a href="{% url 'chat_home' %}">Chat Home</a>
+        <a href="{% url 'session_list' %}">Session History</a>
+        <a href="{% url 'upload_page' %}">Upload Papers</a>
+    </div>
+
+    <div class="card">
+        <h3>Upload New Paper</h3>
+
+        {% if message %}
+            <p class="message">{{ message }}</p>
+        {% endif %}
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        {% if reload_result %}
+            <div class="reload-box">
+                <h4>Knowledge Base Reload Result</h4>
+
+                <p>
+                    <strong>Status:</strong>
+                    {{ reload_result.status }}
+                </p>
+
+                <p>
+                    <strong>Message:</strong>
+                    {{ reload_result.message }}
+                </p>
+
+                {% if reload_result.total_docs %}
+                    <p>
+                        <strong>Total Docs:</strong>
+                        {{ reload_result.total_docs }}
+                    </p>
+                {% endif %}
+
+                {% if reload_result.total_chunks %}
+                    <p>
+                        <strong>Total Chunks:</strong>
+                        {{ reload_result.total_chunks }}
+                    </p>
+                {% endif %}
+            </div>
+    {% endif %}
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="file" name="paper_file" accept=".pdf">
+            <button type="submit">Upload and Reload Knowledge Base</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h3>Current Knowledge Base Files</h3>
+
+        {% if files %}
+            {% for f in files %}
+                <div class="file-item">📄 {{ f }}</div>
+            {% endfor %}
+        {% else %}
+            <p class="desc">暂无文件</p>
+        {% endif %}
+    </div>
+</body>
+</html>
